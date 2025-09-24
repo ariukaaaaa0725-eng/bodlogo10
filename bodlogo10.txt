@@ -1,0 +1,30 @@
+def split_matched_parentheses_groups(s):
+    s = s.replace(" ", "")  # Remove all whitespace
+    result = []
+    depth = 0
+    current_group = ''
+
+    for char in s:
+        current_group += char
+        if char == '(':
+            depth += 1
+        elif char == ')':
+            depth -= 1
+        
+        if depth == 0 and current_group:
+            result.append(current_group)
+            current_group = ''  # Reset for next group
+
+    return result
+
+
+# Test examples
+inputs = [
+    "( ()) ((()()())) (()) ()",
+    "() (( ( )() ( )) ) ( ())"
+]
+
+for text in inputs:
+    print(f"Input: {text}")
+    print("Output:", split_matched_parentheses_groups(text))
+    print()

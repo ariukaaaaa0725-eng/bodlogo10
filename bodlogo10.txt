@@ -17,8 +17,6 @@ def split_matched_parentheses_groups(s):
 
     return result
 
-
-# Test examples
 inputs = [
     "( ()) ((()()())) (()) ()",
     "() (( ( )() ( )) ) ( ())"
@@ -28,3 +26,4 @@ for text in inputs:
     print(f"Input: {text}")
     print("Output:", split_matched_parentheses_groups(text))
     print()
+
